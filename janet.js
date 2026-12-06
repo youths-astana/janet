@@ -425,7 +425,11 @@
   function goTo(sec, focus) {
     var navH = ($('.nav') || {}).offsetHeight || 0;
     var y = focus ? focus.getBoundingClientRect().top + window.scrollY - navH - 16 : sec.getBoundingClientRect().top + window.scrollY;
+    var startY = window.scrollY;
     window.scrollTo({ top: y, behavior: FX.reduced ? 'auto' : 'smooth' });
+    setTimeout(function () {
+      if (Math.abs(window.scrollY - startY) < 2 && Math.abs(window.scrollY - y) > 2) window.scrollTo(0, y);
+    }, 250);
     arrive(sec);
   }
 
@@ -511,6 +515,6 @@
     if (pg) priceGrain = FX.grain(pg, { colors: byId(state.branch).colors, angle: 150, flow: 0.9, silk: 0.25, grainAmount: 0.06, speed: 0.7, scale: 1.2 });
   }
   if (FX.fold) {
-    $$('[data-fold-in]').forEach(function (el) { FX.fold(el, el.closest('.hero') ? { trigger: 'load' } : { instant: true }); });
+    $$('[data-fold-in]').forEach(function (el) { FX.fold(el, { trigger: el.closest('.hero') ? 'load' : 'scroll' }); });
   }
 })();
