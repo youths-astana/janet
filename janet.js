@@ -515,6 +515,14 @@
     if (pg) priceGrain = FX.grain(pg, { colors: byId(state.branch).colors, angle: 150, flow: 0.9, silk: 0.25, grainAmount: 0.06, speed: 0.7, scale: 1.2 });
   }
   if (FX.fold) {
-    $$('[data-fold-in]').forEach(function (el) { FX.fold(el, { trigger: el.closest('.hero') ? 'load' : 'scroll' }); });
+    $$('[data-fold-in]').forEach(function (el) { var hero = el.closest('.hero');
+      if (!hero) { FX.fold(el, { trigger: 'scroll' }); return; }
+      /* the kit's hero entrance splits the h1 into lines and puts the original text back when it ends,
+         so the fold goes on once the entrance is over (or after 3 s) */
+      var t0 = Date.now();
+      (function waitHero() {
+        if (hero.classList.contains('is-entered') || Date.now() - t0 > 3000) FX.fold(el, { instant: true });
+        else setTimeout(waitHero, 120);
+      })(); });
   }
 })();
