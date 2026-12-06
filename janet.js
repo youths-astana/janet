@@ -148,6 +148,7 @@
         '<a class="br__map link" href="' + mapUrl(b) + '" target="_blank" rel="noopener">Маршрут в 2ГИС</a>' +
         '</li>';
     }).join('');
+    if (typeof branchUpdate === 'function') branchUpdate();
   }
 
   /* ---------- направления ---------- */
@@ -333,37 +334,48 @@
       : 'Один на один с преподавателем, любое направление.';
   }
 
-  /* ---------- карточки цен на телефоне: листаются вбок, соседние слегка повёрнуты (Carousel из React Bits) ---------- */
+  /* ---------- карусели на телефоне: карточки листаются вбок, соседние слегка повёрнуты (Carousel из React Bits) ---------- */
   var phoneMQ = window.matchMedia('(max-width: 767px)');
-  var tierRaf = 0;
-  function tierFrame() {
-    tierRaf = 0;
-    var list = $('#price-cards'), dots = $('#tier-dots');
-    if (!list) return;
-    var cards = $$('.tier', list);
-    if (!phoneMQ.matches) { cards.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; }); return; }
-    var box = list.getBoundingClientRect(), mid = box.left + box.width / 2, best = 0, bestD = 9;
-    var ordered = cards.slice().sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
-    ordered.forEach(function (c, i) {
-      var r = c.getBoundingClientRect();
-      var d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / r.width));
-      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
-      if (FX.reduced) return;
-      c.style.transform = 'rotateY(' + (d * -16).toFixed(2) + 'deg) scale(' + (1 - Math.abs(d) * 0.07).toFixed(3) + ')';
-      c.style.opacity = (1 - Math.abs(d) * 0.35).toFixed(3);
-    });
-    if (dots) {
-      if (dots.children.length !== cards.length) dots.innerHTML = cards.map(function () { return '<i></i>'; }).join('');
-      $$('i', dots).forEach(function (dot, i) { dot.classList.toggle('is-on', i === best); });
+  function carousel(listSel, dotsSel, itemSel) {
+    var raf = 0;
+    function frame() {
+      raf = 0;
+      var list = $(listSel), dots = $(dotsSel);
+      if (!list) return;
+      var items = $$(itemSel, list);
+      if (!phoneMQ.matches) { items.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; }); return; }
+      var box = list.getBoundingClientRect(), mid = box.left + box.width / 2, best = 0, bestD = 9;
+      var ordered = items.slice().sort(function (x, y) { return x.getBoundingClientRect().left - y.getBoundingClientRect().left; });
+      ordered.forEach(function (c, i) {
+        var r = c.getBoundingClientRect();
+        var d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / r.width));
+        if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+        if (FX.reduced) return;
+        c.style.transform = 'rotateY(' + (d * -16).toFixed(2) + 'deg) scale(' + (1 - Math.abs(d) * 0.07).toFixed(3) + ')';
+        c.style.opacity = (1 - Math.abs(d) * 0.35).toFixed(3);
+      });
+      if (dots) {
+        if (dots.children.length !== items.length) dots.innerHTML = items.map(function () { return '<i></i>'; }).join('');
+        $$('i', dots).forEach(function (dot, i) { dot.classList.toggle('is-on', i === best); });
+      }
     }
+    function update() { if (!raf) raf = requestAnimationFrame(frame); }
+    var el = $(listSel);
+    if (el) el.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return update;
   }
-  function tierUpdate() { if (!tierRaf) tierRaf = requestAnimationFrame(tierFrame); }
-  (function () {
-    var list = $('#price-cards');
-    if (!list) return;
-    list.addEventListener('scroll', tierUpdate, { passive: true });
-    window.addEventListener('resize', tierUpdate);
-  })();
+  /* прокрутить карусель так, чтобы карточка встала по центру */
+  function centerIn(list, item) {
+    if (!list || !item || !phoneMQ.matches) return;
+    var left = list.scrollLeft + (item.getBoundingClientRect().left - list.getBoundingClientRect().left) - (list.clientWidth - item.offsetWidth) / 2;
+    var start = list.scrollLeft;
+    list.scrollTo({ left: left, behavior: FX.reduced ? 'auto' : 'smooth' });
+    /* if the browser does not start the smooth scroll, jump straight there */
+    setTimeout(function () { if (Math.abs(list.scrollLeft - start) < 2 && Math.abs(list.scrollLeft - left) > 2) list.scrollLeft = left; }, 300);
+  }
+  var tierUpdate = carousel('#price-cards', '#tier-dots', '.tier');
+  var branchUpdate = carousel('#branch-list', '#branch-dots', '.br');
 
   /* ---------- ближайшее занятие в первом экране ---------- */
   function renderNext() {
@@ -424,7 +436,7 @@
     }
     choose(best.id);
     var card = document.querySelector('#branch-list [data-branch="' + best.id + '"]');
-    if (card && card.scrollIntoView && window.matchMedia('(max-width: 767px)').matches) card.scrollIntoView({ behavior: FX.reduced ? 'auto' : 'smooth', block: 'center' });
+    if (card) centerIn($('#branch-list'), card.closest('.br'));
   }
   function askDistrict(msg) {
     var st = $('#near-status'), box = $('#near-districts');
