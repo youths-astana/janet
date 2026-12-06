@@ -276,6 +276,15 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
 .foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; font-size: 13px; color: var(--muted); }
 .foot-legal a { color: inherit; }
 
+/* ---------- шапка на узких ноутбуках (1024–1279): меню и кнопка в одну строку ---------- */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .nav__bar { gap: 20px; }
+  .nav__links .nav__link { padding-inline: 8px; }
+  .nav-long { display: none; }
+}
+.jd-facts dt { white-space: nowrap; }
+@media (max-width: 1279px) { .jd-facts dt { font-size: clamp(22px, 2.2vw, 30px); } }
+
 /* ---------- ближайший филиал ---------- */
 .near { display: grid; gap: 12px; justify-items: end; max-width: 420px; }
 .near__btn { gap: 10px; }
@@ -423,7 +432,7 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
       <div class="nav__item"><a class="nav__link" href="#prices">Цены</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="#book">Записаться на пробный</a>
+      <a class="btn btn--primary" href="#book">Записаться<span class="nav-long"> на пробный</span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
