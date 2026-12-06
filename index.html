@@ -19,8 +19,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,900&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css?v=20261206d">
-<link rel="stylesheet" href="assets/motion/motion.css?v=20261206d">
+<link rel="stylesheet" href="assets/system.css?v=20261206e">
+<link rel="stylesheet" href="assets/motion/motion.css?v=20261206e">
 <style>
 :root {
   --p-bg: #08070b; --p-surface: #121018; --p-ink: #f6f3f8; --p-muted: #aaa3b5;
@@ -305,15 +305,27 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
   .near__districts { justify-content: flex-start; }
 }
 
+/* ---------- плашка переключателя ---------- */
+.seg { position: relative; isolation: isolate; }
+.seg__glider { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; z-index: 0; pointer-events: none;
+  background: linear-gradient(110deg, var(--branch) 40%, color-mix(in oklab, var(--branch) 45%, #fff) 50%, var(--branch) 60%) 100% 0 / 260% 100% no-repeat;
+  box-shadow: 0 8px 26px -10px var(--branch);
+  transition: transform .55s cubic-bezier(.22,1,.36,1), width .55s cubic-bezier(.22,1,.36,1), opacity .3s; }
+.seg__glider.is-moving { animation: jd-shine .8s cubic-bezier(.22,1,.36,1); }
+@keyframes jd-shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.seg.has-glider .seg__b { position: relative; z-index: 1; background: transparent !important; transition: color .35s; }
+.seg.has-glider .seg__b.is-on { color: #0a0810; }
+@media (prefers-reduced-motion: reduce) { .seg__glider { transition: none; } .seg__glider.is-moving { animation: none; } }
+
 /* ---------- появление раздела после перехода из меню ---------- */
 @keyframes jd-arrive { from { opacity: 0; transform: translateY(36px) scale(.97); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
-.jd-sec.is-leaving :is(.jd-head > p, .br, .st, .sch__side > div, .sch__side > p, .sch__title, .sch-notice, .slot, .slot-day, .slot-more, .price-top > .seg, .price-base li, .tier, .price-foot, .qa, .rules__pic, .book .field, .book .btn-row, .summary),
-.jd-foot.is-leaving :is(.jd-foot__cta, .foot-grid > div) { opacity: 0; }
+.jd-sec:is(.is-leaving, .is-pending) :is(.jd-head > p, .br, .st, .sch__side > div, .sch__side > p, .sch__title, .sch-notice, .slot, .slot-day, .slot-more, .price-top > .seg, .price-base li, .tier, .price-foot, .qa, .rules__pic, .book .field, .book .btn-row, .summary),
+.jd-foot:is(.is-leaving, .is-pending) :is(.jd-foot__cta, .foot-grid > div) { opacity: 0; }
 .jd-sec.is-arrive :is(.jd-head > p, .br, .st, .sch__side > div, .sch__side > p, .sch__title, .sch-notice, .slot, .slot-day, .slot-more, .price-top > .seg, .price-base li, .tier, .price-foot, .qa, .rules__pic, .book .field, .book .btn-row, .summary),
 .jd-foot.is-arrive :is(.jd-foot__cta, .foot-grid > div) { animation: jd-arrive .75s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 55ms); }
 .fx-reset .fx-p { transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
-  .is-leaving *, .is-arrive * { opacity: 1 !important; animation: none !important; }
+  .is-leaving *, .is-pending *, .is-arrive * { opacity: 1 !important; animation: none !important; }
 }
 .sch-notice { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--branch); background: color-mix(in oklab, var(--branch) 14%, transparent); font-size: 15px; line-height: 1.4; }
 .sch-notice::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--branch); box-shadow: 0 0 10px var(--branch); }
@@ -655,8 +667,8 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script src="janet-data.js?v=20261206d" defer></script>
-<script src="janet-fx.js?v=20261206d" defer></script>
-<script src="janet.js?v=20261206d" defer></script>
+<script src="janet-data.js?v=20261206e" defer></script>
+<script src="janet-fx.js?v=20261206e" defer></script>
+<script src="janet.js?v=20261206e" defer></script>
 </body>
 </html>

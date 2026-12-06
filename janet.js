@@ -180,6 +180,36 @@
     if (total) total.textContent = D.styles.filter(function (s) { return !s.team; }).length;
   }
 
+  /* ---------- плашка переключателя плавно переезжает к нажатой кнопке ---------- */
+  function glide(seg) {
+    if (!seg) return;
+    seg.classList.add('has-glider');
+    var g = seg.querySelector('.seg__glider');
+    if (!g) {
+      g = document.createElement('span');
+      g.className = 'seg__glider';
+      g.setAttribute('aria-hidden', 'true');
+      seg.insertBefore(g, seg.firstChild);
+      if (seg._pos) {
+        g.style.transition = 'none';
+        g.style.transform = 'translateX(' + seg._pos.x + 'px)';
+        g.style.width = seg._pos.w + 'px';
+        void g.offsetWidth;
+        g.style.transition = '';
+      }
+    }
+    var on = seg.querySelector('.seg__b.is-on');
+    if (!on) { g.style.opacity = '0'; return; }
+    var x = on.offsetLeft, w = on.offsetWidth;
+    var moved = seg._pos && (seg._pos.x !== x || seg._pos.w !== w);
+    g.style.opacity = '1';
+    g.style.transform = 'translateX(' + x + 'px)';
+    g.style.width = w + 'px';
+    if (moved && !FX.reduced) { g.classList.remove('is-moving'); void g.offsetWidth; g.classList.add('is-moving'); }
+    seg._pos = { x: x, w: w };
+  }
+  window.addEventListener('resize', function () { glide($('#sch-days')); glide($('#price-plans')); });
+
   /* ---------- расписание ---------- */
   function slotHtml(b, r, live) {
     var team = r[6] === 'team', bonus = r[6] === 'bonus';
@@ -205,6 +235,7 @@
       var on = !st && s.id === state.set;
       return '<button type="button" class="seg__b' + (on ? ' is-on' : '') + '" data-set="' + s.id + '" aria-pressed="' + on + '">' + s.label + (s.id === today ? '<small>сегодня</small>' : '') + '</button>';
     }).join('');
+    glide(seg);
     var filt = $('#sch-filter');
     if (filt) {
       filt.hidden = !st;
@@ -254,6 +285,7 @@
       var on = btn.getAttribute('data-plan') === state.plan;
       btn.classList.toggle('is-on', on); btn.setAttribute('aria-pressed', on);
     });
+    glide($('#price-plans'));
     var base = $('#price-base');
     if (base) base.innerHTML =
       '<li><span>Пробный урок</span><b>' + money(p.trial) + '</b></li>' +
@@ -406,6 +438,7 @@
     clearTimeout(arriveTimer);
     $$('.is-arrive, .is-leaving').forEach(function (x) { x.classList.remove('is-arrive', 'is-leaving'); });
     $$(ARRIVE, sec).forEach(function (el, i) { el.style.setProperty('--d', Math.min(i, 16)); });
+    sec.classList.remove('is-pending');
     sec.classList.add('is-leaving');
     /* ждём, пока прокрутка остановится, и только тогда показываем раздел */
     var last = null, still = 0, t0 = performance.now();
@@ -421,6 +454,28 @@
         arriveTimer = setTimeout(function () { sec.classList.remove('is-arrive'); }, 1900);
       } else requestAnimationFrame(wait);
     })();
+  }
+  function revealOnScroll() {
+    if (FX.reduced || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var sec = en.target;
+        io.unobserve(sec);
+        if (!sec.classList.contains('is-pending')) return;
+        $$(ARRIVE, sec).forEach(function (el, i) { el.style.setProperty('--d', Math.min(i, 16)); });
+        sec.classList.remove('is-pending');
+        void sec.offsetWidth;
+        sec.classList.add('is-arrive');
+        setTimeout(function () { sec.classList.remove('is-arrive'); }, 1900);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    $$('main > section.jd-sec, footer.jd-foot').forEach(function (sec) {
+      var r = sec.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.88 && r.bottom > 0) return;
+      sec.classList.add('is-pending');
+      io.observe(sec);
+    });
   }
   function goTo(sec, focus) {
     var navH = ($('.nav') || {}).offsetHeight || 0;
@@ -507,6 +562,7 @@
   paint();
   renderBranches(); renderStyles(); renderSchedule(); renderPrices(); renderNext(); syncForm(true);
   setInterval(function () { renderNext(); }, 60000);
+  revealOnScroll();
 
   if (FX.grain) {
     var hero = $('#hero-grain');
