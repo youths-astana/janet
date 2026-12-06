@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ru" data-type="place" data-radius="soft" data-buttons="pill" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Janet Dance House: школа танцев в Астане</title>
+<meta name="description" content="Пять филиалов в Астане: high heels, K-pop, femme choreo, belly dance и ещё 8 направлений. Пробный урок 2 500 ₸.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Janet Dance House: школа танцев в Астане">
+<meta property="og:description" content="Научим танцевать с нуля. Пять филиалов, расписание и цены каждого. Пробный урок 2 500 ₸.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#08070b">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="place">
+<meta name="page-kind" content="place">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,900&family=Onest:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<style>
+:root {
+  --p-bg: #08070b; --p-surface: #121018; --p-ink: #f6f3f8; --p-muted: #aaa3b5;
+  --p-accent: #ff6cc4; --p-accent-ink: #14040e; --p-action: #ffffff; --p-action-ink: #0a0810;
+  --p-inv-bg: #000000; --p-inv-surface: #121018; --p-inv-ink: #f6f3f8; --p-inv-muted: #aaa3b5;
+  --p-inv-accent: #ff6cc4; --p-inv-accent-ink: #14040e; --p-inv-action: #ffffff; --p-inv-action-ink: #0a0810;
+  --font-display: "Montserrat", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.02em;
+  --r-btn: 999px;
+  --branch: #5eb0ff; --branch-1: #0b2a5c; --branch-2: #2a6fe0; --branch-3: #6cc0ff;
+  --glass: rgba(255, 255, 255, .06);
+  --glass-line: rgba(255, 255, 255, .14);
+  --pink: #ff6cc4;
+  color-scheme: dark;
+}
+html { background: var(--p-bg); }
+body { background: var(--p-bg); color: var(--p-ink); }
+h1, h2, .t-up { text-transform: uppercase; font-family: var(--font-display); font-weight: 800; }
+h2 { letter-spacing: -0.01em; }
+::selection { background: var(--pink); color: #14040e; }
+
+/* ---------- логотип и пометка концепта ---------- */
+.jd-logo { display: inline-grid; line-height: .9; gap: 2px; font-style: italic; }
+.jd-logo__j { font: italic 900 24px/0.9 var(--font-display); letter-spacing: -0.01em; }
+.jd-logo__d { font: italic 900 8.5px/1 var(--font-display); letter-spacing: .32em; padding-left: 2px; }
+.concept-pill { display: inline-flex; align-items: center; height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--glass-line); color: var(--muted); font: 600 12px/1 var(--font-text); }
+/* размытие фона только там, где нет выпадающего меню: backdrop-filter делает шапку рамкой для его fixed-панелей и обрезает их */
+.nav { background: var(--p-bg); }
+@media (min-width: 1024px) { .nav { background: color-mix(in oklab, var(--p-bg) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); } }
+.nav__logo-row { display: flex; align-items: center; gap: 12px; flex: none; }
+
+/* ---------- кольца и шары, как в историях ---------- */
+.ring { position: absolute; border-radius: 50%; pointer-events: none; z-index: -1; }
+.ring--line { border: 2px solid rgba(255, 255, 255, .22); }
+.ring--ball { background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.9), rgba(255,255,255,.25) 38%, rgba(255,255,255,0) 70%); opacity: .55; }
+
+/* ---------- первый экран ---------- */
+.jd-hero { position: relative; overflow: clip; isolation: isolate; min-height: 100svh; display: grid; align-items: center; padding: calc(var(--nav) + 48px) 0 64px;
+  background: radial-gradient(60% 70% at 78% 30%, #c21f7a 0%, transparent 60%), radial-gradient(50% 60% at 10% 90%, #ff7a45 0%, transparent 60%), #07060a; }
+.jd-hero__ground { position: absolute; inset: 0; z-index: -1; }
+.jd-hero__ground::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,6,10,.72) 0%, rgba(7,6,10,.35) 55%, rgba(7,6,10,.1) 100%); }
+.grain-canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.jd-hero__grid { position: relative; z-index: 1; align-items: start; }
+.jd-hero__copy { grid-column: 1 / span 6; display: grid; gap: 24px; align-content: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; width: fit-content; height: 34px; padding: 0 14px; border-radius: 999px; background: rgba(8,7,11,.62); border: 1px solid var(--glass-line); font: 600 14px/1 var(--font-text); backdrop-filter: blur(10px); }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 12px var(--pink); }
+.jd-hero h1 { font-size: clamp(44px, 5.6vw, 88px); line-height: .94; letter-spacing: -0.025em; max-width: 9.5em; margin: 0; }
+.jd-hero__lead { font-size: clamp(17px, 1.3vw, 20px); line-height: 1.5; max-width: 34em; margin: 0; color: rgba(246,243,248,.86); }
+.jd-hero__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.jd-hero__price { font: 600 15px/1.3 var(--font-text); color: rgba(246,243,248,.86); }
+.jd-hero__price b { font: 800 18px/1 var(--font-display); color: var(--ink); display: block; margin-top: 4px; }
+.jd-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 40px; margin: 16px 0 0; padding-top: 24px; border-top: 1px solid var(--glass-line); }
+.jd-facts dt { font: 800 clamp(26px, 2.4vw, 36px)/1 var(--font-display); order: -1; }
+.jd-facts div { display: flex; flex-direction: column; gap: 6px; }
+.jd-facts dd { margin: 0; font-size: 14px; color: rgba(246,243,248,.74); }
+.jd-hero__card { grid-column: 7 / span 6; position: relative; height: min(640px, 72svh); width: 100%; }
+.jd-hero__card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; border-radius: 28px; border: 1px solid rgba(255,255,255,.22); }
+.next { position: absolute; left: 20px; right: 20px; bottom: 20px; display: grid; gap: 6px; padding: 18px 20px; border-radius: 20px; background: rgba(12, 10, 18, .58); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); z-index: 2; }
+.next:empty { display: none; }
+.next__label { display: flex; align-items: center; gap: 8px; font: 600 13px/1 var(--font-text); color: rgba(246,243,248,.74); }
+.next__label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--pink)); box-shadow: 0 0 10px var(--dot, var(--pink)); }
+.next__what { display: flex; align-items: center; gap: 10px; font: 800 20px/1.15 var(--font-display); text-transform: uppercase; }
+.next__when { font-size: 15px; }
+.jd-hero .ring--a { width: 340px; height: 340px; right: -120px; top: 14%; }
+.jd-hero .ring--b { width: 120px; height: 120px; left: 46%; bottom: 8%; }
+.jd-hero .ring--c { width: 64px; height: 64px; right: 30%; top: 16%; }
+
+/* ---------- общие детали ---------- */
+.jd-sec { position: relative; }
+main > section.jd-sec { height: auto; min-height: 100vh; min-height: 100svh; }
+main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
+.jd-hero .btn--xl, .jd-foot .btn--xl, .book .btn--xl { width: auto; padding-inline: 32px; }
+.jd-head { display: grid; gap: 16px; max-width: 820px; margin-bottom: 48px; }
+.jd-head h2 { font-size: clamp(34px, 4.2vw, 64px); line-height: .98; margin: 0; }
+.jd-head p { margin: 0; font-size: 18px; line-height: 1.5; color: rgba(246,243,248,.8); max-width: 44em; }
+.jd-head--row { max-width: none; display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+#branches .jd-head--row { flex-wrap: nowrap; align-items: end; }
+#branches .jd-head--row > div:first-child { flex: 1 1 0; min-width: 0; max-width: 720px; }
+#branches .jd-head--row > .near { flex: 0 0 340px; display: grid; gap: 12px; }
+.jd-head--row > div { display: grid; gap: 16px; max-width: 760px; }
+.age { display: inline-grid; place-items: center; min-width: 38px; height: 26px; padding: 0 8px; border-radius: 999px; background: #fff; color: #0a0810; font: 800 12px/1 var(--font-display); letter-spacing: 0; text-transform: none; }
+.muted { color: var(--muted); }
+.link { color: inherit; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.link:hover { text-decoration-thickness: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--glass-line); background: var(--glass); color: var(--ink); font: 600 15px/1 var(--font-text); cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; }
+.pill:hover { border-color: rgba(255,255,255,.4); transform: translateY(-1px); }
+.pill:active { transform: translateY(1px) scale(.98); }
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 10px var(--dot); }
+.pill.is-on { background: #fff; color: #0a0810; border-color: #fff; }
+.pill--glass { background: rgba(10, 8, 16, .35); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.pill--glass.is-on { background: #fff; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---------- филиалы ---------- */
+.br-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.br { position: relative; display: grid; }
+.br__pick { position: relative; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; min-height: 400px; padding: 24px 20px 64px; text-align: left; border-radius: 26px; border: 1px solid var(--glass-line); background: #0d0b12; color: var(--ink); font: inherit; cursor: pointer; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, box-shadow .3s; }
+.br__glow { position: absolute; left: -35%; right: -35%; top: -32%; height: 88%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--c3), var(--c2) 42%, transparent 78%); opacity: .55; transition: opacity .4s, transform .7s cubic-bezier(.2,.7,.2,1); }
+.br__pick::after { content: ""; position: absolute; right: -36px; top: 36px; width: 110px; height: 110px; border-radius: 50%; border: 2px solid color-mix(in oklab, var(--c3) 55%, white); opacity: .45; z-index: -1; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.br__pick:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.32); }
+.br__pick:hover .br__glow { opacity: .8; transform: scale(1.06); }
+.br__pick:hover::after { transform: translate(-10px, 8px); }
+.br.is-on .br__pick { border-color: var(--c3); box-shadow: 0 0 0 1px var(--c3), 0 30px 80px -30px var(--c2); }
+.br.is-on .br__glow { opacity: 1; }
+.br__name { font: 800 clamp(22px, 1.9vw, 28px)/1 var(--font-display); text-transform: uppercase; }
+.br__addr { font-weight: 600; font-size: 16px; }
+.br__meta, .br__styles { font-size: 14px; color: rgba(246,243,248,.72); line-height: 1.45; }
+.br__state { position: absolute; top: 18px; left: 18px; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 999px; font: 600 13px/1 var(--font-text); background: rgba(10,8,16,.45); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); }
+.br.is-on .br__state { background: #fff; color: #0a0810; border-color: #fff; }
+.br__map { position: absolute; left: 12px; bottom: 14px; font-size: 14px; z-index: 1; padding: 6px 10px; border-radius: 999px; background: rgba(10, 8, 16, .66); text-decoration: none; }
+
+/* ---------- направления ---------- */
+.st-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; }
+.st-grid > .st { grid-column: span 3; }
+.st-grid > .st--photo { grid-column: span 4; order: -1; }
+.st-grid > .st--cta { grid-column: span 9; }
+.st { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-line); color: var(--ink); text-decoration: none; overflow: hidden; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s, background .3s; }
+.st:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.36); background: rgba(255,255,255,.09); }
+.st--photo { padding: 0; }
+.st__pic { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.st__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.st:hover .st__pic img { transform: scale(1.03); }
+.st--photo .st__body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.st__name { font: 800 20px/1.1 var(--font-display); text-transform: uppercase; }
+.st__line { font-size: 15px; line-height: 1.45; color: rgba(246,243,248,.78); }
+.st__ages { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.st__ages .age { background: rgba(255,255,255,.12); color: var(--ink); border: 1px solid var(--glass-line); }
+.st__meta { font-size: 13px; color: var(--muted); }
+.st__go { position: absolute; right: 18px; top: 18px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); transition: transform .3s, background .3s; }
+.st--photo .st__go { top: auto; bottom: 18px; }
+.st:hover .st__go { background: #fff; color: #0a0810; transform: rotate(-45deg); }
+.st__go svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+.st--cta { justify-content: space-between; background: linear-gradient(140deg, rgba(255,108,196,.22), rgba(255,122,69,.12)); border-color: rgba(255,108,196,.4); }
+
+/* ---------- расписание ---------- */
+.sch { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+.sch__head { grid-column: 1 / -1; margin-bottom: 0; }
+.sch__side { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 20px; align-items: end; }
+.sch__side > div:first-child { grid-column: 1 / span 6; }
+.sch__side > div:nth-child(2) { grid-column: 7 / span 6; }
+.sch__side > p { grid-column: 1 / -1; margin: 0; }
+.sch__label { font: 600 13px/1 var(--font-text); color: var(--muted); margin-bottom: 12px; }
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); }
+.seg__b { display: grid; place-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: none; color: var(--ink); font: 600 15px/1.1 var(--font-text); cursor: pointer; transition: background .2s, color .2s; }
+.seg__b small { display: block; font-size: 11px; font-weight: 500; opacity: .7; }
+.seg__b:hover { background: rgba(255,255,255,.08); }
+.seg__b.is-on { background: var(--branch); color: #0a0810; }
+.chip-filter { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 40px; padding: 0 6px 0 16px; border-radius: 999px; background: var(--branch); color: #0a0810; font: 600 14px/1 var(--font-text); }
+.chip-x { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(10,8,16,.15); color: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.sch__note { font-size: 14px; line-height: 1.5; color: var(--muted); padding: 16px; border-radius: 16px; border: 1px dashed var(--glass-line); }
+.sch__title { font: 800 24px/1.1 var(--font-display); text-transform: uppercase; margin: 0 0 16px; }
+.sch__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 24px; align-items: stretch; }
+.sch__list > :is(.slot-day, .slot-more, .slot--empty) { grid-column: 1 / -1; }
+.slot { display: grid; grid-template-columns: 120px minmax(0, 1fr) 48px 96px; align-items: center; gap: 16px; padding: 16px 22px; border-radius: 18px; background: var(--glass); border: 1px solid var(--glass-line); transition: border-color .25s, transform .25s; }
+.slot:hover { border-color: rgba(255,255,255,.32); transform: translateX(2px); }
+.slot__time { font: 800 20px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.slot__time span { font-weight: 600; font-size: 14px; color: var(--muted); margin-left: 2px; }
+.slot__what { display: grid; gap: 4px; min-width: 0; }
+.slot__what b { font: 800 17px/1.15 var(--font-display); text-transform: uppercase; color: var(--branch); }
+.slot__what span { font-size: 15px; }
+.slot__hall { justify-self: end; display: grid; justify-items: end; gap: 4px; font-size: 13px; color: var(--muted); }
+.slot__hall em { font-style: normal; color: var(--ink); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.slot__hall em::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #3ee08a; box-shadow: 0 0 8px #3ee08a; }
+.slot--team .slot__what b { color: #ffd84a; }
+.slot--team .slot__what b::before { content: ""; display: inline-block; width: 18px; height: 8px; border-radius: 4px; background: #ffd84a; margin-right: 8px; vertical-align: 2px; }
+.slot--bonus { border-style: dashed; }
+.slot--live { border-color: var(--branch); box-shadow: 0 0 0 1px var(--branch); }
+.slot--empty { display: block; padding: 24px; }
+.slot-day { margin: 14px 0 2px; font: 800 14px/1 var(--font-display); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.slot-day:first-child { margin-top: 0; }
+.slot-more { margin-top: 12px; font-size: 15px; color: rgba(246,243,248,.8); }
+.slot--empty p { margin: 0 0 8px; }
+
+/* ---------- цены ---------- */
+.jd-prices { overflow: clip; isolation: isolate; background: radial-gradient(70% 80% at 20% 10%, var(--branch-2), transparent 60%), radial-gradient(60% 60% at 90% 90%, var(--branch-1), transparent 70%), #07060a; }
+#price-grain { position: absolute; inset: 0; z-index: -1; }
+#price-grain::after { content: ""; position: absolute; inset: 0; background: rgba(7, 6, 10, .3); }
+.jd-prices .ring--a { width: 300px; height: 300px; right: -90px; top: 8%; }
+.jd-prices .ring--b { width: 90px; height: 90px; left: 4%; bottom: 10%; }
+.price-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; margin-bottom: 28px; }
+.price-base { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.price-base li, .tier { background: rgba(12, 10, 18, .64); border: 1px solid rgba(255,255,255,.24); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 22px; }
+.price-base li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding: 18px 22px; }
+.price-base span { font-size: 15px; }
+.price-base b { font: 800 22px/1 var(--font-display); }
+.price-base small { width: 100%; font-size: 13px; color: rgba(246,243,248,.7); }
+.tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.tiers--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tiers--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tier { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 26px; transition: transform .35s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+.tier:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.5); }
+.tier h3 { margin: 0; font: 800 20px/1.1 var(--font-display); text-transform: uppercase; }
+.tier__price { margin: 0; font: 800 clamp(30px, 2.8vw, 42px)/1 var(--font-display); letter-spacing: -0.02em; }
+.tier__price span { font: 600 15px/1 var(--font-text); letter-spacing: 0; color: rgba(246,243,248,.78); }
+.tier__total { margin: 0; font-size: 15px; color: rgba(246,243,248,.85); }
+.tier__total s { color: rgba(246,243,248,.6); text-decoration-color: #ff5a5a; text-decoration-thickness: 2px; margin-left: 6px; }
+.tier__save { margin: 0; width: fit-content; padding: 6px 12px; border-radius: 999px; background: #fff; color: #0a0810; font: 700 13px/1 var(--font-text); }
+.tier--best { border-color: rgba(255,255,255,.7); }
+.perks { list-style: none; margin: 10px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.16); display: grid; gap: 12px; }
+.perks li { display: grid; grid-template-columns: 26px 1fr; align-items: center; gap: 10px; font-size: 14px; line-height: 1.35; }
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.price-foot .link { padding: 10px 16px; border-radius: 999px; background: rgba(10, 8, 16, .62); text-decoration: none; }
+.price-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; font-size: 15px; }
+
+/* ---------- правила ---------- */
+.rules { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start; }
+.rules > :first-child, .book > :first-child { grid-column: 1 / span 6; }
+.rules > :last-child, .book > :last-child { grid-column: 7 / span 6; }
+.faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.qa { padding: 22px; border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-line); }
+.qa h3 { margin: 0 0 8px; font: 700 17px/1.3 var(--font-text); }
+.qa p { margin: 0; font-size: 15px; line-height: 1.5; color: rgba(246,243,248,.8); }
+.rules__pic { position: relative; aspect-ratio: 1 / 1; border-radius: 26px; overflow: hidden; border: 1px solid var(--glass-line); }
+.rules__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.rules__pic:hover img { transform: scale(1.03); }
+
+/* ---------- запись ---------- */
+.book { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start; }
+.book .form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.book .field { color: var(--ink); }
+.book .field :is(input, select) { background: rgba(255,255,255,.06); color: var(--ink); border: 1px solid var(--glass-line); border-radius: 14px; height: 52px; }
+.book .field select option { background: #121018; color: var(--ink); }
+.book .field :is(input, select):focus { border-color: #fff; outline: none; box-shadow: 0 0 0 3px rgba(255,255,255,.15); }
+.form__status { font-size: 15px; line-height: 1.5; }
+.summary { position: relative; overflow: hidden; isolation: isolate; border-radius: 28px; border: 1px solid var(--glass-line); background: #0d0b12; }
+.summary__pic { aspect-ratio: 4 / 3; overflow: hidden; }
+.summary__pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.summary:hover .summary__pic img { transform: scale(1.03); }
+.summary__body { position: relative; padding: 26px; display: grid; gap: 14px; }
+.summary__body::before { content: ""; position: absolute; inset: -40% -30% auto auto; width: 120%; height: 160%; z-index: -1; background: radial-gradient(closest-side, var(--c3, var(--branch-3)), var(--c2, var(--branch-2)) 40%, transparent 75%); opacity: .4; }
+.summary h3 { margin: 0; font: 800 20px/1.2 var(--font-display); text-transform: uppercase; }
+.next-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.next-list li { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.07); border: 1px solid var(--glass-line); font-size: 15px; }
+.next-list b { font: 800 15px/1.2 var(--font-display); text-transform: uppercase; }
+.summary__facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 15px; color: rgba(246,243,248,.82); }
+
+/* ---------- подвал ---------- */
+.jd-foot { position: relative; overflow: clip; padding: 96px 0 calc(40px + var(--bar, 0px)); border-top: 1px solid var(--glass-line); background: radial-gradient(60% 80% at 50% 0%, rgba(194,31,122,.28), transparent 70%), #050407; }
+.jd-foot__cta { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 64px; }
+.jd-foot__cta h2 { font-size: clamp(34px, 4.2vw, 64px); line-height: .98; margin: 0 0 12px; }
+.jd-foot__cta p { margin: 0; color: rgba(246,243,248,.8); font-size: 18px; }
+.jd-word { display: block; font: italic 900 clamp(64px, 17vw, 260px)/.82 var(--font-display); letter-spacing: -0.03em; margin: 0 0 48px; text-transform: uppercase; }
+.jd-word small { display: block; font: italic 900 clamp(12px, 1.6vw, 24px)/1 var(--font-display); letter-spacing: .55em; margin-top: 12px; padding-left: .4em; }
+.foot-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding-top: 32px; border-top: 1px solid var(--glass-line); }
+.foot-grid h3 { margin: 0 0 6px; font: 800 15px/1.2 var(--font-display); text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+.foot-grid h3 i { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+.foot-grid p { margin: 0 0 6px; font-size: 14px; color: rgba(246,243,248,.78); }
+.foot-grid a { font-size: 14px; }
+.foot-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 48px; font-size: 13px; color: var(--muted); }
+.foot-legal a { color: inherit; }
+
+/* ---------- ближайший филиал ---------- */
+.near { display: grid; gap: 12px; justify-items: end; max-width: 420px; }
+.near__btn { gap: 10px; }
+.near__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.near__btn[aria-busy="true"] svg { animation: jd-pulse 1s ease-in-out infinite; }
+@keyframes jd-pulse { 50% { transform: translateY(-3px); } }
+.near__status { margin: 0; font-size: 15px; line-height: 1.45; text-align: right; color: rgba(246,243,248,.85); }
+.near__districts { justify-content: flex-end; }
+.pill.is-on { background: #fff; color: #0a0810; }
+.br__km { font-weight: 600; color: var(--ink); }
+@media (max-width: 1023px) {
+  #branches .jd-head--row { flex-direction: column; align-items: stretch; }
+  #branches .jd-head--row > .near { flex: none; }
+}
+@media (max-width: 1023px) {
+  .near { justify-items: start; max-width: none; width: 100%; }
+  .near__status { text-align: left; }
+  .near__districts { justify-content: flex-start; }
+}
+
+/* ---------- появление раздела после перехода из меню ---------- */
+@keyframes jd-arrive { from { opacity: 0; transform: translateY(36px) scale(.97); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+.jd-sec.is-leaving :is(.jd-head > p, .br, .st, .sch__side > div, .sch__side > p, .sch__title, .sch-notice, .slot, .slot-day, .slot-more, .price-top > .seg, .price-base li, .tier, .price-foot, .qa, .rules__pic, .book .field, .book .btn-row, .summary),
+.jd-foot.is-leaving :is(.jd-foot__cta, .foot-grid > div) { opacity: 0; }
+.jd-sec.is-arrive :is(.jd-head > p, .br, .st, .sch__side > div, .sch__side > p, .sch__title, .sch-notice, .slot, .slot-day, .slot-more, .price-top > .seg, .price-base li, .tier, .price-foot, .qa, .rules__pic, .book .field, .book .btn-row, .summary),
+.jd-foot.is-arrive :is(.jd-foot__cta, .foot-grid > div) { animation: jd-arrive .75s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--d, 0) * 55ms); }
+.fx-reset .fx-p { transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .is-leaving *, .is-arrive * { opacity: 1 !important; animation: none !important; }
+}
+.sch-notice { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--branch); background: color-mix(in oklab, var(--branch) 14%, transparent); font-size: 15px; line-height: 1.4; }
+.sch-notice::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--branch); box-shadow: 0 0 10px var(--branch); }
+.sch-notice.is-new { animation: jd-arrive .5s cubic-bezier(.2,.8,.2,1) both; }
+.book-hint { margin: 0; font-size: 14px; color: var(--ink); padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid var(--glass-line); }
+.cp-long { display: none; }
+@media (min-width: 1280px) { .cp-long { display: inline; } }
+
+/* ---------- фолд-текст (FoldText из React Bits) ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fx .fx-w { display: inline-block; white-space: nowrap; }
+.fx .fx-s { display: inline-block; perspective: 700px; vertical-align: baseline; }
+.fx .fx-p { display: inline-block; padding: .1em 0 .14em; margin: -.1em 0 -.14em; transform-origin: 50% 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transform: rotateX(calc(var(--r, 0) * -45deg)); filter: brightness(calc(1 - var(--r, 0) * .35));
+  transition: transform .65s cubic-bezier(.22,1,.36,1), opacity .65s cubic-bezier(.22,1,.36,1), filter .65s cubic-bezier(.22,1,.36,1); transition-delay: calc(var(--i, 0) * 32ms); }
+.fx:not(.fx-in) .fx-p { transform: rotateX(-92deg); opacity: 0; filter: brightness(.45); }
+.fx-done .fx-p { transition-duration: .35s; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .fx .fx-p { transform: none !important; filter: none !important; opacity: 1 !important; transition: none; } }
+
+/* ---------- ширины ---------- */
+@media (max-width: 1199px) {
+  .br-list { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .br { grid-column: span 2; }
+  .br:nth-child(n+4) { grid-column: span 3; }
+  .br__pick { min-height: 320px; }
+  .st-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .st-grid > .st, .st-grid > .st--photo { grid-column: span 2; }
+  .st-grid > .st--cta { grid-column: 1 / -1; }
+  .tiers--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .jd-hero__copy { grid-column: 1 / -1; }
+  .jd-hero__card { grid-column: 1 / -1; width: min(100%, 420px); height: auto; aspect-ratio: 4 / 5; margin-top: 24px; }
+  .rules > *, .book > * { grid-column: 1 / -1 !important; }
+  .sch__side > * { grid-column: 1 / -1 !important; }
+  .next { left: 16px; right: 16px; bottom: 16px; }
+  .sch { grid-template-columns: 1fr; gap: 32px; }
+  .sch__side { position: static; }
+  .tiers--3 { grid-template-columns: 1fr; }
+  .tier--best { order: -1; }
+  .price-top { grid-template-columns: 1fr; }
+  .rules, .book { grid-template-columns: minmax(0, 1fr); }
+  .rules__pic { aspect-ratio: 4 / 3; }
+  .price-base { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .br-list { grid-template-columns: 1fr 1fr; }
+  .br, .br:nth-child(n+4) { grid-column: auto; }
+  .br:last-child { grid-column: 1 / -1; }
+  .st-grid { grid-template-columns: 1fr 1fr; }
+  .st-grid > .st { grid-column: span 1; }
+  .st-grid > .st--photo, .st-grid > .st--cta { grid-column: span 2; grid-row: auto; }
+  .sch__list { grid-template-columns: minmax(0, 1fr); }
+  .faq-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 639px) {
+  .jd-hero { padding-top: calc(var(--nav) + 28px); min-height: auto; }
+  .jd-hero h1 { font-size: clamp(38px, 11vw, 52px); }
+  .jd-facts { grid-template-columns: repeat(3, auto); gap: 8px 20px; }
+  .jd-facts dt { font-size: 24px; }
+  .jd-hero__card { width: 100%; aspect-ratio: 4 / 5; }
+  .jd-hero .ring--a { width: 200px; height: 200px; right: -90px; top: 38%; }
+  .jd-hero .ring--c { display: none; }
+  .jd-prices .ring { display: none; }
+  .br-list { grid-template-columns: 1fr; gap: 12px; }
+  .br__pick { min-height: 0; padding: 64px 20px 56px; }
+  .br__glow { left: 30%; right: -40%; top: -70%; height: 115%; }
+  .st-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .st { padding: 16px; gap: 8px; border-radius: 20px; }
+  .st.st--photo { padding: 0; }
+  .st:not(.st--photo, .st--cta) .st__line { display: none; }
+  .st--photo .st__body { padding: 18px; }
+  .st__name { font-size: 16px; padding-right: 30px; }
+  .st__go { width: 28px; height: 28px; right: 12px; top: 12px; }
+  .slot { grid-template-columns: 78px minmax(0, 1fr) auto; padding: 14px 16px; gap: 12px; }
+  .slot__time { font-size: 17px; }
+  .slot__time span { display: block; margin: 4px 0 0; }
+  .slot__hall { grid-column: 2 / -1; justify-self: start; justify-items: start; grid-auto-flow: column; gap: 12px; }
+  .slot__hall:empty { display: none; }
+  .seg { display: grid; width: 100%; }
+  .seg__b { padding: 0 8px; }
+  .tiers--4 { grid-template-columns: 1fr 1fr; }
+  .tier { padding: 20px; }
+  .price-base { gap: 8px; }
+  .price-base li { padding: 14px 18px; }
+  .price-base b { font-size: 18px; }
+  #price-plans { width: 100%; }
+  #price-plans .seg__b { padding: 0 6px; font-size: 14px; }
+  .tier--compact .tier__price { font-size: 24px; }
+  .book .form { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .jd-foot__cta .btn { width: 100%; }
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+</head>
+<body>
+<!-- Концепт сайта для Janet Dance House (Астана). Данные — из актуальных Instagram студии, 06.12.2026.
+     Фото — из Instagram студии (с разрешения Дамира на скачивание). Отступления от taste-skill по просьбе заказчика: тёмная страница, градиенты и стекло как в историях студии,
+     живой градиент Grainient и раскрывающийся текст FoldText из React Bits. -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">К содержанию</a>
+    <div class="nav__logo-row">
+      <a class="nav__logo jd-logo" href="#top" aria-label="Janet Dance House, на главную"><span class="jd-logo__j">JANET</span><span class="jd-logo__d">DANCE HOUSE</span></a>
+      <span class="concept-pill">Концепт<span class="cp-long">, не официальный сайт</span></span>
+    </div>
+    <nav class="nav__links" aria-label="Главное">
+      <div class="nav__item"><a class="nav__link" href="#branches">Филиалы</a></div>
+      <div class="nav__item"><a class="nav__link" href="#styles">Направления</a></div>
+      <div class="nav__item"><a class="nav__link" href="#schedule">Расписание</a></div>
+      <div class="nav__item"><a class="nav__link" href="#prices">Цены</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#book">Записаться на пробный</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero jd-hero" data-enter aria-labelledby="hero-h">
+    <div class="jd-hero__ground" id="hero-grain" aria-hidden="true"></div>
+    <span class="ring ring--line ring--a" aria-hidden="true"></span>
+    <span class="ring ring--ball ring--b" aria-hidden="true"></span>
+    <span class="ring ring--line ring--c" aria-hidden="true"></span>
+    <div class="wrap grid jd-hero__grid">
+      <div class="jd-hero__copy">
+        <p class="eyebrow">Самая большая школа танцев в Астане</p>
+        <h1 id="hero-h" data-fold-in>Школа танцев в Астане</h1>
+        <p class="jd-hero__lead">Научим танцевать с нуля: high heels, K-pop, femme choreo, belly dance и ещё 8 направлений. Пять филиалов, группы с 8 лет.</p>
+        <div class="jd-hero__cta">
+          <a class="btn btn--primary btn--xl" href="#book">Записаться на пробный<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <p class="jd-hero__price">Пробный урок<b>2 500 ₸</b></p>
+        </div>
+        <dl class="jd-facts">
+          <div><dt>5</dt><dd>филиалов в городе</dd></div>
+          <div><dt>10 000+</dt><dd>выпускников</dd></div>
+          <div><dt>8+</dt><dd>лет: детские группы</dd></div>
+        </dl>
+      </div>
+      <div class="jd-hero__card hero-visual">
+        <img src="assets/img/jdh-hero.jpg" srcset="assets/img/jdh-hero-480.jpg 480w, assets/img/jdh-hero.jpg 720w" sizes="(max-width: 639px) 92vw, (max-width: 1023px) 420px, 600px" width="720" height="1280" alt="Преподавательница танцует в зале Janet Dance House у светящейся вывески студии" fetchpriority="high" decoding="async" data-source="client" data-subject="зал студии, преподаватель" style="object-position: 50% 42%">
+        <div class="next" id="next-class" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section jd-sec" id="branches" data-place="visit" aria-labelledby="branches-h">
+    <div class="wrap">
+      <div class="jd-head jd-head--row">
+        <div>
+          <h2 id="branches-h" data-fold-in>Пять филиалов. Выберите свой</h2>
+          <p>Расписание и цены ниже покажем для выбранного филиала. В Кенесары и на Достык по два зала.</p>
+        </div>
+        <div class="near">
+          <button class="btn btn--primary near__btn" id="near-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>Ближайший ко мне</button>
+          <p class="near__status" id="near-status" role="status" hidden></p>
+          <div class="pills near__districts" id="near-districts" hidden></div>
+        </div>
+      </div>
+      <ul class="br-list" id="branch-list"></ul>
+    </div>
+  </section>
+
+  <section class="section jd-sec" id="styles" aria-labelledby="styles-h">
+    <div class="wrap">
+      <div class="jd-head">
+        <h2 id="styles-h" data-fold-in>Направления</h2>
+        <p><span data-style-total>11</span> направлений и команды студии. Нажмите на любое, и расписание покажет только его.</p>
+      </div>
+      <div class="st-grid">
+        <a class="st st--photo" href="#schedule" data-style-go="heels" data-style-card="heels">
+          <span class="st__pic"><img src="assets/img/jdh-heels.jpg" srcset="assets/img/jdh-heels-480.jpg 480w, assets/img/jdh-heels.jpg 960w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 40vw, 520px" width="960" height="1699" alt="Танцовщица на полу зала в фиолетовом свете, рука поднята вверх" loading="lazy" decoding="async" data-source="client" data-subject="high heels, зал студии" style="object-position: 50% 62%"></span>
+          <span class="st__body"><b class="st__name">High heels</b><span class="st__line">Танец на каблуках: пластика, подача, уверенность. Есть группы PRO.</span><span class="st__ages"></span><span class="st__meta"></span></span>
+          <span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span>
+        </a>
+        <a class="st" href="#schedule" data-style-go="femme" data-style-card="femme"><b class="st__name">Femme choreo</b><span class="st__line">Женственная хореография. Группы по возрасту от 12+ до 20+.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st st--photo" href="#schedule" data-style-go="kpop" data-style-card="kpop">
+          <span class="st__pic"><img src="assets/img/jdh-kpop.jpg" srcset="assets/img/jdh-kpop-480.jpg 480w, assets/img/jdh-kpop.jpg 720w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 40vw, 520px" width="720" height="405" alt="Кавер-команда студии танцует K-pop хореографию" loading="lazy" decoding="async" data-source="client" data-subject="k-pop команда студии"></span>
+          <span class="st__body"><b class="st__name">K-pop</b><span class="st__line">Хореография из клипов корейских групп. Дети с 8 лет.</span><span class="st__ages"></span><span class="st__meta"></span></span>
+          <span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span>
+        </a>
+        <a class="st" href="#schedule" data-style-go="jazz" data-style-card="jazz"><b class="st__name">Jazz-funk</b><span class="st__line">Резкая и яркая хореография из клипов и шоу.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st st--photo" href="#schedule" data-style-go="street" data-style-card="street">
+          <span class="st__pic"><img src="assets/img/jdh-house.jpg" srcset="assets/img/jdh-house-480.jpg 480w, assets/img/jdh-house.jpg 720w" sizes="(max-width: 767px) 100vw, (max-width: 1199px) 40vw, 520px" width="720" height="1280" alt="Танцовщица в синем свете в зале студии, руки в стороны" loading="lazy" decoding="async" data-source="client" data-subject="house, зал студии" style="object-position: 50% 52%"></span>
+          <span class="st__body"><b class="st__name">Hip-hop и House</b><span class="st__line">Уличные стили с 10 лет: грув, футворк, свобода в движении.</span><span class="st__ages"></span><span class="st__meta"></span></span>
+          <span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span>
+        </a>
+        <a class="st" href="#schedule" data-style-go="latin" data-style-card="latin"><b class="st__name">Латина, бачата, кизомба</b><span class="st__line">Латиноамериканские танцы соло и в паре.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st" href="#schedule" data-style-go="vogue" data-style-card="vogue"><b class="st__name">Vogue</b><span class="st__line">Подиумная подача: позы, руки, проходки.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st" href="#schedule" data-style-go="belly" data-style-card="belly"><b class="st__name">Belly dance</b><span class="st__line">Восточный танец: волны, удары, работа с корпусом.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st" href="#schedule" data-style-go="kids" data-style-card="kids"><b class="st__name">Choreo и Mix dance</b><span class="st__line">Группы для детей и подростков с 8 лет.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st" href="#schedule" data-style-go="fit" data-style-card="fit"><b class="st__name">Жиротопка и Jumping</b><span class="st__line">Кардио под музыку в БЦ Көркем.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st" href="#schedule" data-style-go="bonus" data-style-card="bonus"><b class="st__name">Stretching и силовые</b><span class="st__line">Бонусные занятия, бесплатно для учениц студии.</span><span class="st__ages"></span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st" href="#schedule" data-style-go="teams" data-style-card="teams"><b class="st__name">Команды студии</b><span class="st__line">Сборные студии тренируются по выходным.</span><span class="st__meta"></span><span class="st__go" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5"/></svg></span></a>
+        <a class="st st--cta" href="#book"><b class="st__name">Не знаете, что выбрать?</b><span class="st__line">На пробном уроке преподаватель подскажет направление и группу по уровню.</span><span class="link">Записаться на пробный</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section jd-sec" id="schedule" aria-labelledby="schedule-h">
+    <div class="wrap sch">
+      <div class="jd-head sch__head">
+        <h2 id="schedule-h" data-fold-in>Расписание</h2>
+        <p>Пять филиалов, расписание на неделю. Сегодняшние дни открыты сразу, занятие, которое идёт сейчас, подсвечено.</p>
+      </div>
+      <div class="sch__side">
+        <div><p class="sch__label">Филиал</p><div class="pills" id="sch-branches"></div></div>
+        <div><p class="sch__label">Дни</p><div class="seg" id="sch-days"></div></div>
+        <p class="chip-filter" id="sch-filter" hidden></p>
+        <p class="sch__note">Предварительная запись на пробный урок обязательна. С собой — чистая сменная обувь. Жёлтым отмечены команды студии.</p>
+      </div>
+      <div>
+        <p class="sch__title" id="sch-title" aria-live="polite"></p>
+        <p class="sch-notice" id="sch-notice" role="status" hidden></p>
+        <ul class="sch__list" id="sch-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section jd-sec jd-prices" id="prices" aria-labelledby="prices-h">
+    <div id="price-grain" aria-hidden="true"></div>
+    <span class="ring ring--line ring--a" aria-hidden="true"></span>
+    <div class="wrap" style="position:relative">
+      <div class="price-top">
+        <div class="jd-head" style="margin:0">
+          <h2 id="prices-h">Цены · <span id="price-branch">Достык</span></h2>
+          <p id="price-note">8 часов занятий в месяц, одно направление.</p>
+        </div>
+        <div class="seg" id="price-plans" role="group" aria-label="Вид абонемента">
+          <button type="button" class="seg__b is-on" data-plan="one" aria-pressed="true">Стандарт</button>
+          <button type="button" class="seg__b" data-plan="double" aria-pressed="false">Double</button>
+          <button type="button" class="seg__b" data-plan="solo" aria-pressed="false">Индивидуально</button>
+        </div>
+      </div>
+      <ul class="price-base" id="price-base"></ul>
+      <ul class="tiers tiers--3" id="price-cards"></ul>
+      <div class="price-foot">
+        <div class="pills" id="price-branches" aria-label="Филиал"></div>
+        <a class="link" href="#rules">Правила оплаты и переноса занятий</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section jd-sec" id="rules" aria-labelledby="rules-h">
+    <div class="wrap rules">
+      <div>
+        <div class="jd-head">
+          <h2 id="rules-h" data-fold-in>Перед первым уроком</h2>
+          <p>Коротко из правил студии. Полный договор-оферта — в Instagram студии.</p>
+        </div>
+        <div class="faq-grid">
+          <div class="qa"><h3>Как попасть на пробный?</h3><p>Запишитесь заранее: без записи на пробный урок не пустят. Он стоит 2 500 ₸.</p></div>
+          <div class="qa"><h3>Что взять с собой?</h3><p>Чистую сменную обувь. Уличную снимают при входе в зал.</p></div>
+          <div class="qa"><h3>Можно перенести занятие?</h3><p>В стандартном абонементе одно занятие можно сохранить и перенести, ещё есть 2 отработки. Остальные пропуски сгорают.</p></div>
+          <div class="qa"><h3>А заморозить абонемент?</h3><p>Абонемент на 3, 6 и 12 месяцев можно заморозить на 1, 1,5 и 2 недели. Спецкурс не замораживается, но по уважительной причине переносится на месяц.</p></div>
+          <div class="qa"><h3>Как оплатить?</h3><p>Абонемент оплачивается сразу на 100% и не возвращается.</p></div>
+          <div class="qa"><h3>Что за бонусные занятия?</h3><p>Stretching, aero и силовые. Для учениц студии они бесплатные, запись обязательна.</p></div>
+        </div>
+      </div>
+      <a class="rules__pic" href="#book">
+        <img src="assets/img/jdh-hall.jpg" srcset="assets/img/jdh-hall-480.jpg 480w, assets/img/jdh-hall.jpg 720w" sizes="(max-width: 1023px) 100vw, 460px" width="720" height="1280" alt="Зал студии с кирпичной стеной и светящейся вывеской Janet Dance House" loading="lazy" decoding="async" data-source="client" data-subject="зал студии" style="object-position: 50% 45%">
+      </a>
+    </div>
+  </section>
+
+  <section class="section jd-sec" id="book" aria-labelledby="book-h">
+    <div class="wrap book">
+      <div>
+        <div class="jd-head">
+          <h2 id="book-h" data-fold-in>Запись на пробный урок</h2>
+          <p>Пробный урок 2 500 ₸. Администратор филиала напишет в WhatsApp и подберёт группу по уровню.</p>
+        </div>
+        <form class="form" id="book-form" action="#book" method="get" data-fix="Проверьте поля: {n}." novalidate>
+          <div class="field"><label for="f-name">Имя</label>
+            <input id="f-name" name="name" type="text" autocomplete="given-name" required aria-describedby="f-name-err">
+            <p class="field__error" id="f-name-err" hidden>Напишите, как к вам обращаться.</p></div>
+          <div class="field"><label for="f-phone">WhatsApp</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required minlength="10" aria-describedby="f-phone-err">
+            <p class="field__error" id="f-phone-err" hidden>Напишите номер целиком, вместе с кодом.</p></div>
+          <div class="field"><label for="f-branch">Филиал</label><select id="f-branch" name="branch"></select></div>
+          <div class="field"><label for="f-style">Направление</label><select id="f-style" name="style"></select></div>
+          <p class="book-hint" id="book-hint" role="status" hidden></p>
+          <div class="btn-row"><button class="btn btn--primary btn--xl" type="submit">Записаться на пробный</button></div>
+          <p class="form__status" role="status" data-form-status></p>
+        </form>
+      </div>
+      <aside class="summary" id="book-summary" aria-label="Ближайшие занятия">
+        <div class="summary__pic"><img src="assets/img/jdh-group.jpg" srcset="assets/img/jdh-group-480.jpg 480w, assets/img/jdh-group.jpg 720w" sizes="(max-width: 1023px) 100vw, 480px" width="720" height="1280" alt="Команда студии танцует в зале в розово-фиолетовом свете" loading="lazy" decoding="async" data-source="client" data-subject="команда студии" style="object-position: 50% 58%"></div>
+        <div class="summary__body">
+          <h3>Ближайшие занятия</h3>
+          <p class="muted" id="book-where"></p>
+          <ul class="next-list" id="book-next"></ul>
+          <ul class="summary__facts">
+            <li>Пробный урок: 2 500 ₸</li>
+            <li>С собой: чистая сменная обувь</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer class="jd-foot" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="jd-foot__cta">
+      <div>
+        <h2 id="close-h">Первый урок — 2 500 ₸</h2>
+        <p>Пять филиалов, выберите ближайший.</p>
+      </div>
+      <a class="btn btn--primary btn--xl" href="#book">Записаться на пробный<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <p class="jd-word" aria-hidden="true"><span data-fold-in>Janet</span><small>Dance House</small></p>
+    <div class="foot-grid">
+      <div><h3><i style="--dot:#ff7a4f"></i>Туран</h3><p>Туран, 46Б/1</p><a class="link" href="https://2gis.kz/astana/search/%D0%A2%D1%83%D1%80%D0%B0%D0%BD%2C%2046%D0%91%2F1" target="_blank" rel="noopener">Маршрут</a></div>
+      <div><h3><i style="--dot:#9b82ff"></i>Кенесары</h3><p>Кенесары, 65</p><a class="link" href="https://2gis.kz/astana/search/%D0%9A%D0%B5%D0%BD%D0%B5%D1%81%D0%B0%D1%80%D1%8B%2C%2065" target="_blank" rel="noopener">Маршрут</a></div>
+      <div><h3><i style="--dot:#ff6cc4"></i>Мангилик Ел 41</h3><p>Мангилик Ел, 41/5</p><a class="link" href="https://2gis.kz/astana/search/%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D0%B8%D0%BA%20%D0%95%D0%BB%2C%2041%2F5" target="_blank" rel="noopener">Маршрут</a></div>
+      <div><h3><i style="--dot:#4fdcbc"></i>Көркем</h3><p>БЦ Көркем, Мангилик Ел, 17А</p><a class="link" href="https://2gis.kz/astana/search/%D0%9C%D0%B0%D0%BD%D0%B3%D0%B8%D0%BB%D0%B8%D0%BA%20%D0%95%D0%BB%2C%2017%D0%90" target="_blank" rel="noopener">Маршрут</a></div>
+      <div><h3><i style="--dot:#5eb0ff"></i>Достык</h3><p>БЦ Москва, Достык, 18</p><a class="link" href="https://2gis.kz/astana/search/%D0%94%D0%BE%D1%81%D1%82%D1%8B%D0%BA%2C%2018" target="_blank" rel="noopener">Маршрут</a></div>
+    </div>
+    <div class="foot-legal">
+      <span>Концепт сайта для Janet Dance House. Не официальный сайт студии. Данные из Instagram студии на 6 декабря 2026.</span>
+      <a href="https://www.instagram.com/janet_dance_house/" target="_blank" rel="noopener">Instagram @janet_dance_house</a>
+      <span>Фото: Instagram студии</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Быстрые действия">
+  <a class="btn btn--primary" href="#book">Записаться на пробный</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script src="janet-data.js" defer></script>
+<script src="janet-fx.js" defer></script>
+<script src="janet.js" defer></script>
+</body>
+</html>
