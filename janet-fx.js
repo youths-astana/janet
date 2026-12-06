@@ -85,7 +85,7 @@ window.JANET_FX = (function () {
         if (!en[0].isIntersecting) return;
         inst.io.disconnect(); inst.io = null;
         play();
-      }, { rootMargin: '0px 0px -18% 0px' });
+      }, { rootMargin: '0px 0px -4% 0px' });
       inst.io.observe(el);
     } else {
       requestAnimationFrame(function () { requestAnimationFrame(play); });

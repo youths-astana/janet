@@ -325,11 +325,45 @@
       cards.className = 'tiers tiers--4';
     }
     cards.innerHTML = html;
+    cards.scrollLeft = 0;
+    if (typeof tierUpdate === 'function') tierUpdate();
     var note = $('#price-note');
     if (note) note.textContent = state.plan === 'one' ? '8 часов занятий в месяц, одно направление.'
       : state.plan === 'double' ? '16 часов занятий в месяц, два направления.'
       : 'Один на один с преподавателем, любое направление.';
   }
+
+  /* ---------- карточки цен на телефоне: листаются вбок, соседние слегка повёрнуты (Carousel из React Bits) ---------- */
+  var phoneMQ = window.matchMedia('(max-width: 767px)');
+  var tierRaf = 0;
+  function tierFrame() {
+    tierRaf = 0;
+    var list = $('#price-cards'), dots = $('#tier-dots');
+    if (!list) return;
+    var cards = $$('.tier', list);
+    if (!phoneMQ.matches) { cards.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; }); return; }
+    var box = list.getBoundingClientRect(), mid = box.left + box.width / 2, best = 0, bestD = 9;
+    var ordered = cards.slice().sort(function (a, b) { return a.getBoundingClientRect().left - b.getBoundingClientRect().left; });
+    ordered.forEach(function (c, i) {
+      var r = c.getBoundingClientRect();
+      var d = Math.max(-1, Math.min(1, (r.left + r.width / 2 - mid) / r.width));
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+      if (FX.reduced) return;
+      c.style.transform = 'rotateY(' + (d * -16).toFixed(2) + 'deg) scale(' + (1 - Math.abs(d) * 0.07).toFixed(3) + ')';
+      c.style.opacity = (1 - Math.abs(d) * 0.35).toFixed(3);
+    });
+    if (dots) {
+      if (dots.children.length !== cards.length) dots.innerHTML = cards.map(function () { return '<i></i>'; }).join('');
+      $$('i', dots).forEach(function (dot, i) { dot.classList.toggle('is-on', i === best); });
+    }
+  }
+  function tierUpdate() { if (!tierRaf) tierRaf = requestAnimationFrame(tierFrame); }
+  (function () {
+    var list = $('#price-cards');
+    if (!list) return;
+    list.addEventListener('scroll', tierUpdate, { passive: true });
+    window.addEventListener('resize', tierUpdate);
+  })();
 
   /* ---------- ближайшее занятие в первом экране ---------- */
   function renderNext() {

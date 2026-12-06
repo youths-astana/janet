@@ -25,8 +25,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,800;1,900&family=Onest:wght@400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css?v=20261206e">
-<link rel="stylesheet" href="assets/motion/motion.css?v=20261206e">
+<link rel="stylesheet" href="assets/system.css?v=20261206f">
+<link rel="stylesheet" href="assets/motion/motion.css?v=20261206f">
 <style>
 :root {
   --p-bg: #08070b; --p-surface: #121018; --p-ink: #f6f3f8; --p-muted: #aaa3b5;
@@ -311,6 +311,23 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
   .near__districts { justify-content: flex-start; }
 }
 
+/* ---------- меньше пустоты между разделами ---------- */
+main > section.jd-sec.jd-sec { min-height: 0; height: auto; padding: clamp(64px, 7vw, 104px) 0; }
+
+/* ---------- карточки цен листаются на телефоне (как Carousel из React Bits) ---------- */
+.tier-dots { display: none; }
+@media (max-width: 767px) {
+  main > section.jd-sec.jd-sec { padding: 56px 0; }
+  .tiers.tiers { display: flex; grid-template-columns: none; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 calc(-1 * var(--gut, 24px)); padding: 6px var(--gut, 24px) 14px; scroll-padding-inline: var(--gut, 24px); scrollbar-width: none; perspective: 900px; }
+  .tiers.tiers::-webkit-scrollbar { display: none; }
+  .tiers > .tier { flex: 0 0 86%; scroll-snap-align: center; transform-origin: 50% 50%; will-change: transform; }
+  .tiers--4 > .tier { flex-basis: 72%; }
+  .tier-dots { display: flex; justify-content: center; gap: 8px; margin: 2px 0 6px; }
+  .tier-dots i { width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.3); transition: width .35s cubic-bezier(.22,1,.36,1), background .35s; }
+  .tier-dots i.is-on { width: 24px; background: var(--branch); }
+}
+
 /* ---------- плашка переключателя ---------- */
 .seg { position: relative; isolation: isolate; }
 .seg__glider { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 999px; z-index: 0; pointer-events: none;
@@ -576,6 +593,7 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
       </div>
       <ul class="price-base" id="price-base"></ul>
       <ul class="tiers tiers--3" id="price-cards"></ul>
+      <div class="tier-dots" id="tier-dots" aria-hidden="true"></div>
       <div class="price-foot">
         <div class="pills" id="price-branches" aria-label="Филиал"></div>
         <a class="link" href="#rules">Правила оплаты и переноса занятий</a>
@@ -627,7 +645,6 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
         </form>
       </div>
       <aside class="summary" id="book-summary" aria-label="Ближайшие занятия">
-        <div class="summary__pic"><img src="assets/img/jdh-group.jpg" srcset="assets/img/jdh-group-480.jpg 480w, assets/img/jdh-group.jpg 720w" sizes="(max-width: 1023px) 100vw, 480px" width="720" height="1280" alt="Команда студии танцует в зале в розово-фиолетовом свете" loading="lazy" decoding="async" data-source="client" data-subject="команда студии" style="object-position: 50% 58%"></div>
         <div class="summary__body">
           <h3>Ближайшие занятия</h3>
           <p class="muted" id="book-where"></p>
@@ -673,8 +690,8 @@ main > section.jd-sec > .wrap.wrap:is(.sch, .rules, .book) { display: grid; }
 
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
-<script src="janet-data.js?v=20261206e" defer></script>
-<script src="janet-fx.js?v=20261206e" defer></script>
-<script src="janet.js?v=20261206e" defer></script>
+<script src="janet-data.js?v=20261206f" defer></script>
+<script src="janet-fx.js?v=20261206g" defer></script>
+<script src="janet.js?v=20261206f" defer></script>
 </body>
 </html>
